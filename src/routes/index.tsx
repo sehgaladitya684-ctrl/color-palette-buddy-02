@@ -53,58 +53,47 @@ function App() {
 
   return (
     <div className="min-h-screen bg-ink font-sans text-paper antialiased">
-      <div className="mx-auto flex min-h-screen max-w-[1240px] flex-col lg:h-dvh lg:flex-row">
-        {/* Left panel (desktop) */}
-        <aside className="no-scrollbar hidden flex-col overflow-y-auto border-r border-paper/20 p-11 lg:flex lg:w-[340px] lg:p-8 xl:w-[420px] xl:p-11">
-          <span className="w-fit rounded-sm border border-turmeric/45 px-2.5 py-1 font-mono text-xs text-turmeric">PS ID · SIH26089</span>
-          <h1 className="mt-4 mb-1 font-serif text-[44px] font-bold tracking-tight">
+      <div className="mx-auto grid min-h-screen w-full max-w-[1280px] grid-cols-1 lg:h-dvh lg:grid-cols-[45fr_55fr]">
+        {/* Left: branding + steps */}
+        <aside className="no-scrollbar flex min-w-0 flex-col px-5 pb-6 pt-8 sm:px-8 lg:overflow-y-auto lg:border-r lg:border-paper/20 lg:px-10 lg:py-10 xl:px-14">
+          <h1 className="mb-2 font-serif text-4xl font-bold tracking-tight sm:text-[44px]">
             SAHAYAK<em className="font-medium text-turmeric">.</em>
           </h1>
-          <p className="mb-7 max-w-[34ch] text-[14.5px] leading-relaxed text-paper/70">
+          <p className="mb-5 max-w-[46ch] text-[14.5px] leading-relaxed text-paper/70 lg:mb-7">
             A cooperative-owned marketplace connecting verified local workers with households — fair wages, worker welfare, democratic ownership.
           </p>
-          <p className="mb-7 border-t border-paper/20 pt-3 text-[12.5px] text-paper/55">
+          <p className="mb-5 border-t border-paper/20 pt-3 text-[12.5px] text-paper/55 lg:mb-7">
             Seva · Sahyog · Samriddh Samaj — Service · Cooperation · Prosperous Society
           </p>
-          <nav className="mb-8 flex flex-col gap-0.5">
+          <nav className="grid grid-cols-1 gap-0.5 sm:grid-cols-2 lg:grid-cols-1">
             {SCREENS.map((s) => (
               <button
                 key={s.id}
                 onClick={() => setScreen(s.id)}
-                className={`flex items-baseline gap-3.5 rounded px-2.5 py-3 text-left transition-colors ${
+                className={`flex min-w-0 items-baseline gap-3.5 rounded px-2.5 py-2.5 text-left transition-colors lg:py-3 ${
                   screen === s.id ? "bg-turmeric/10 text-paper" : "text-paper/60 hover:text-paper"
                 }`}
               >
-                <span className={`min-w-4 font-mono text-xs ${screen === s.id ? "text-turmeric" : "text-paper/35"}`}>{s.num}</span>
-                <span>
+                <span className={`min-w-4 shrink-0 font-mono text-xs ${screen === s.id ? "text-turmeric" : "text-paper/35"}`}>{s.num}</span>
+                <span className="min-w-0">
                   <span className="block text-[15px] font-medium">{s.label}</span>
                   <span className="mt-0.5 block text-[11.5px] text-paper/40">{s.sub}</span>
                 </span>
               </button>
             ))}
           </nav>
-          <div className="mt-auto border-t border-paper/20 pt-5">
-            <span className="font-mono text-[11px] tracking-wide text-turmeric">ON SCREEN</span>
+          <div className="mt-6 border-t border-paper/20 pt-5 lg:mt-auto">
+            <span className="font-mono text-[11px] tracking-wide text-turmeric">NOW SHOWING · {current.num}</span>
             <p className="mt-2 text-sm leading-relaxed text-paper/80">{current.desc}</p>
           </div>
         </aside>
 
-        {/* Stage */}
-        <main className="relative flex flex-1 flex-col items-center justify-center bg-ink-soft lg:p-10"
+        {/* Right: web card */}
+        <main className="flex min-w-0 items-center justify-center bg-ink-soft px-4 py-6 sm:px-8 lg:px-10 lg:py-10"
           style={{ backgroundImage: "radial-gradient(circle at 30% 20%, color-mix(in oklab, var(--color-turmeric) 10%, transparent), transparent 45%), radial-gradient(circle at 80% 80%, color-mix(in oklab, var(--color-leaf) 18%, transparent), transparent 50%)" }}
         >
-          {/* Mobile step pills */}
-          <div className="no-scrollbar flex w-full gap-2 overflow-x-auto bg-ink px-4 py-2.5 lg:hidden">
-            {SCREENS.map((s) => (
-              <button key={s.id} onClick={() => setScreen(s.id)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${screen === s.id ? "bg-turmeric text-ink" : "bg-paper/10 text-paper/70"}`}>
-                {s.num} {s.label}
-              </button>
-            ))}
-          </div>
-          <div className="relative flex w-full flex-1 flex-col overflow-hidden bg-paper text-ink lg:h-[min(780px,calc(100dvh-150px))] lg:min-h-[440px] lg:w-[min(375px,100%)] lg:flex-none lg:rounded-[34px] lg:border-8 lg:border-ink-deep lg:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
-            <div className="absolute left-1/2 top-0 z-50 hidden h-[22px] w-[130px] -translate-x-1/2 rounded-b-[14px] bg-ink-deep lg:block" />
-            <div key={screen} className="screen-in no-scrollbar flex flex-1 flex-col overflow-y-auto">
+          <section className="flex w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-paper/10 bg-paper text-ink shadow-xl lg:max-h-full">
+            <div key={screen} className="screen-in no-scrollbar flex flex-1 flex-col lg:overflow-y-auto">
               {screen === "login" && <Login onDone={() => setScreen("home")} />}
               {screen === "home" && <Home go={setScreen} onPick={(c) => { setCategory(c); setScreen("book"); }} />}
               {screen === "book" && <Book cat={category} back={() => setScreen("home")} onFind={() => setScreen("match")} />}
@@ -113,12 +102,7 @@ function App() {
               {screen === "pay" && <Pay w={worker} onDone={() => setScreen("earn")} />}
               {screen === "earn" && <Earn go={setScreen} />}
             </div>
-          </div>
-          <div className="hidden items-center gap-3 pt-5 lg:flex">
-            <button disabled={idx === 0} onClick={() => setScreen(SCREENS[idx - 1]!.id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">‹ Prev</button>
-            <span className="font-mono text-xs text-paper/50">{current.num} / 07</span>
-            <button disabled={idx === SCREENS.length - 1} onClick={() => setScreen(SCREENS[idx + 1]!.id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">Next ›</button>
-          </div>
+          </section>
         </main>
       </div>
     </div>
