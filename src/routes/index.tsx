@@ -102,7 +102,7 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="relative flex w-full flex-1 flex-col overflow-hidden bg-paper text-ink lg:h-[min(780px,calc(100dvh-110px))] lg:min-h-[480px] lg:w-[min(375px,100%)] lg:flex-none lg:rounded-[34px] lg:border-8 lg:border-ink-deep lg:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+          <div className="relative flex w-full flex-1 flex-col overflow-hidden bg-paper text-ink lg:h-[min(780px,calc(100dvh-150px))] lg:min-h-[440px] lg:w-[min(375px,100%)] lg:flex-none lg:rounded-[34px] lg:border-8 lg:border-ink-deep lg:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
             <div className="absolute left-1/2 top-0 z-50 hidden h-[22px] w-[130px] -translate-x-1/2 rounded-b-[14px] bg-ink-deep lg:block" />
             <div key={screen} className="screen-in no-scrollbar flex flex-1 flex-col overflow-y-auto">
               {screen === "login" && <Login onDone={() => setScreen("home")} />}
