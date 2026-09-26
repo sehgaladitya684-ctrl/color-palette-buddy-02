@@ -142,3 +142,28 @@
     color: var(--color-foreground);
   }
 }
+
+@theme inline {
+  --color-ink: #1C2B34;
+  --color-ink-soft: #2E4552;
+  --color-ink-deep: #0F1B21;
+  --color-paper: #FBF6EA;
+  --color-paper-dim: #F1E9D6;
+  --color-leaf: #2E6650;
+  --color-leaf-deep: #1F4A39;
+  --color-leaf-tint: #E9F1EC;
+  --color-turmeric: #D79A1E;
+  --color-turmeric-tint: #FBEFE0;
+  --color-terracotta: #AE4B31;
+  --color-terracotta-tint: #F1E5E0;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@keyframes radar { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.4); opacity: 0 } }
+.radar-pulse { animation: radar 2s ease-out infinite; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.screen-in { animation: screen-in .28s ease-out; }
+@keyframes travel { from { left: 12% ; top: 70% } to { left: 72%; top: 28% } }
