@@ -46,8 +46,8 @@ const CANDIDATES = [
 
 function App() {
   const [screen, setScreen] = useState<ScreenId>("login");
-  const [category, setCategory] = useState(CATS[0]);
-  const [worker, setWorker] = useState(CANDIDATES[0]);
+  const [category, setCategory] = useState(CATS[0]!);
+  const [worker, setWorker] = useState(CANDIDATES[0]!);
   const current = SCREENS.find((s) => s.id === screen)!;
   const idx = SCREENS.findIndex((s) => s.id === screen);
 
@@ -115,9 +115,9 @@ function App() {
             </div>
           </div>
           <div className="hidden items-center gap-3 pt-5 lg:flex">
-            <button disabled={idx === 0} onClick={() => setScreen(SCREENS[idx - 1].id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">‹ Prev</button>
+            <button disabled={idx === 0} onClick={() => setScreen(SCREENS[idx - 1]!.id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">‹ Prev</button>
             <span className="font-mono text-xs text-paper/50">{current.num} / 07</span>
-            <button disabled={idx === SCREENS.length - 1} onClick={() => setScreen(SCREENS[idx + 1].id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">Next ›</button>
+            <button disabled={idx === SCREENS.length - 1} onClick={() => setScreen(SCREENS[idx + 1]!.id)} className="rounded-full border border-paper/25 px-4 py-1.5 text-sm text-paper/80 hover:bg-paper/10 disabled:opacity-30">Next ›</button>
           </div>
         </main>
       </div>
@@ -290,7 +290,7 @@ function Home({ go, onPick }: { go: (s: ScreenId) => void; onPick: (c: (typeof C
 /* ---------- 3. Book ---------- */
 function Book({ cat, back, onFind }: { cat: (typeof CATS)[number]; back: () => void; onFind: () => void }) {
   const slots = ["Now", "Today 4 PM", "Today 6 PM", "Tomorrow 10 AM"];
-  const [slot, setSlot] = useState(slots[1]);
+  const [slot, setSlot] = useState(slots[1]!);
   const [addr, setAddr] = useState("B-14, Sector 22, Gurugram");
   const [desc, setDesc] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
@@ -328,7 +328,7 @@ function Book({ cat, back, onFind }: { cat: (typeof CATS)[number]; back: () => v
 /* ---------- 4. Match ---------- */
 function Match({ back, onConfirm }: { back: () => void; onConfirm: (w: (typeof CANDIDATES)[number]) => void }) {
   const [loading, setLoading] = useState(true);
-  const [sel, setSel] = useState(CANDIDATES[0]);
+  const [sel, setSel] = useState(CANDIDATES[0]!);
   useEffect(() => { const t = setTimeout(() => setLoading(false), 1600); return () => clearTimeout(t); }, []);
   const dots = [{ t: 12, l: 100 }, { t: 90, l: 8 }, { t: 150, l: 150 }];
   return (
@@ -341,7 +341,7 @@ function Match({ back, onConfirm }: { back: () => void; onConfirm: (w: (typeof C
         {loading && <div className="radar-pulse absolute inset-0 rounded-full bg-leaf/15" />}
         <div className="absolute left-[97px] top-[97px] size-4 rounded-full border-4 border-paper bg-terracotta shadow" />
         {!loading && CANDIDATES.map((c, i) => (
-          <button key={c.id} onClick={() => setSel(c)} style={{ top: dots[i].t, left: dots[i].l }}
+          <button key={c.id} onClick={() => setSel(c)} style={{ top: dots[i]!.t, left: dots[i]!.l }}
             className={`screen-in absolute grid size-9 place-items-center rounded-full font-mono text-xs font-semibold shadow transition ${sel.id === c.id ? "scale-110 bg-turmeric text-ink" : "bg-leaf text-paper"}`}>{c.score}</button>
         ))}
       </div>
@@ -512,7 +512,7 @@ function Earn({ go }: { go: (s: ScreenId) => void }) {
       <SectionTitle>Worker welfare</SectionTitle>
       <div className="mx-5 mb-5 flex flex-col gap-2">
         {items.map(([ico, t, s, st, more]) => (
-          <button key={t} onClick={() => setOpen(open === t ? null : t)} className="rounded-2xl border border-ink/15 p-3 text-left transition hover:bg-paper-dim">
+          <button key={t} onClick={() => setOpen(open === t ? null : t ?? null)} className="rounded-2xl border border-ink/15 p-3 text-left transition hover:bg-paper-dim">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl bg-paper-dim text-lg">{ico}</span>
               <span className="flex-1"><span className="block text-sm font-semibold">{t}</span><span className="text-xs text-ink-soft/70">{s}</span></span>
