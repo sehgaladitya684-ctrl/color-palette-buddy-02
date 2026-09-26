@@ -53,9 +53,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-ink font-sans text-paper antialiased">
-      <div className="mx-auto flex min-h-screen max-w-[1240px] flex-col lg:flex-row">
+      <div className="mx-auto flex min-h-screen max-w-[1240px] flex-col lg:h-dvh lg:flex-row">
         {/* Left panel (desktop) */}
-        <aside className="hidden flex-col border-r border-paper/20 p-11 lg:flex lg:w-[420px]">
+        <aside className="no-scrollbar hidden flex-col overflow-y-auto border-r border-paper/20 p-11 lg:flex lg:w-[340px] lg:p-8 xl:w-[420px] xl:p-11">
           <span className="w-fit rounded-sm border border-turmeric/45 px-2.5 py-1 font-mono text-xs text-turmeric">PS ID · SIH26089</span>
           <h1 className="mt-4 mb-1 font-serif text-[44px] font-bold tracking-tight">
             SAHAYAK<em className="font-medium text-turmeric">.</em>
@@ -102,7 +102,7 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="relative flex w-full flex-1 flex-col overflow-hidden bg-paper text-ink lg:h-[780px] lg:w-[375px] lg:flex-none lg:rounded-[34px] lg:border-8 lg:border-ink-deep lg:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+          <div className="relative flex w-full flex-1 flex-col overflow-hidden bg-paper text-ink lg:h-[min(780px,calc(100dvh-150px))] lg:min-h-[440px] lg:w-[min(375px,100%)] lg:flex-none lg:rounded-[34px] lg:border-8 lg:border-ink-deep lg:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
             <div className="absolute left-1/2 top-0 z-50 hidden h-[22px] w-[130px] -translate-x-1/2 rounded-b-[14px] bg-ink-deep lg:block" />
             <div key={screen} className="screen-in no-scrollbar flex flex-1 flex-col overflow-y-auto">
               {screen === "login" && <Login onDone={() => setScreen("home")} />}
