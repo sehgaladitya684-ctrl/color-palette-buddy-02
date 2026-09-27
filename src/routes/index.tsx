@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const Route = createFileRoute("/")({
@@ -62,6 +62,9 @@ function App() {
           <p className="mb-5 max-w-[46ch] text-[14.5px] leading-relaxed text-paper/70 lg:mb-7">
             A cooperative-owned marketplace connecting verified local workers with households — fair wages, worker welfare, democratic ownership.
           </p>
+          <Link to="/auth" className="mb-5 inline-flex w-fit items-center gap-2 rounded-xl bg-leaf px-4 py-2.5 text-sm font-semibold text-paper shadow-sm transition hover:bg-leaf-deep">
+            Sign in / Register →
+          </Link>
           <p className="mb-5 border-t border-paper/20 pt-3 text-[12.5px] text-paper/55 lg:mb-7">
             Seva · Sahyog · Samriddh Samaj — Service · Cooperation · Prosperous Society
           </p>
